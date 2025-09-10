@@ -1,0 +1,79 @@
+# .gitignore for Blazor (ASP.NET Core) projects
+# Build results
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Rider
+.idea/
+*.sln.iml
+
+# ASP.NET Scaffolding
+ScaffoldingReadMe.txt
+
+# NuGet Packages
+*.nupkg
+# NuGet restore
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.snupkg
+
+# VS for Mac
+*.pidb
+*.userprefs
+
+# Dotnet publish
+publish/
+
+# Logs
+*.log
+
+# Web assets
+wwwroot/node_modules/
+wwwroot/lib/
+
+# Others
+*.dbmdl
+*.dbproj
+*.jfm
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Tailwind CSS JIT cache
+.tailwind-cache/
+
+# Environment files
+.env
+.env.*
+
+# Static analysis
+stylecop.json
+
+# Local history
+.localhistory/
+
+# Backup files
+*.bak
+*.tmp
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper*
+
+# Test results
+TestResults/

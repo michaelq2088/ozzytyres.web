@@ -1,0 +1,66 @@
+<!-- Mobile tyre service illustration -->
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="400" fill="url(#skyGrad)"/>
+  <rect y="400" width="800" height="200" fill="#90EE90"/>
+  
+  <!-- Road -->
+  <rect y="350" width="800" height="100" fill="#696969"/>
+  <rect y="395" width="800" height="10" fill="#FFD700"/>
+  
+  <!-- Service van -->
+  <rect x="100" y="280" width="200" height="70" fill="#FF6B35" rx="5"/>
+  <rect x="120" y="290" width="160" height="40" fill="#FFFFFF" opacity="0.9"/>
+  
+  <!-- Van wheels -->
+  <circle cx="130" cy="350" r="20" fill="#1A202C"/>
+  <circle cx="130" cy="350" r="12" fill="#4A5568"/>
+  <circle cx="270" cy="350" r="20" fill="#1A202C"/>
+  <circle cx="270" cy="350" r="12" fill="#4A5568"/>
+  
+  <!-- Van text -->
+  <text x="200" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#FF6B35">ProTyres</text>
+  <text x="200" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4A5568">Mobile Service</text>
+  
+  <!-- Customer car -->
+  <rect x="400" y="290" width="150" height="60" fill="#3182CE" rx="8"/>
+  <rect x="410" y="300" width="130" height="30" fill="#E0F6FF" opacity="0.7"/>
+  
+  <!-- Car wheels (one being changed) -->
+  <circle cx="430" cy="350" r="18" fill="#1A202C"/>
+  <circle cx="430" cy="350" r="10" fill="#4A5568"/>
+  <!-- Missing wheel -->
+  <circle cx="520" cy="360" r="18" fill="#1A202C" opacity="0.3"/>
+  
+  <!-- Jack -->
+  <rect x="515" y="330" width="10" height="30" fill="#E53E3E"/>
+  <rect x="510" y="325" width="20" height="5" fill="#E53E3E"/>
+  
+  <!-- New tyre -->
+  <circle cx="350" cy="340" r="20" fill="#1A202C"/>
+  <circle cx="350" cy="340" r="12" fill="#4A5568"/>
+  
+  <!-- Mechanic -->
+  <circle cx="480" cy="315" r="8" fill="#D69E2E"/>
+  <rect x="476" y="323" width="8" height="25" fill="#FF6B35"/>
+  <rect x="474" y="348" width="12" height="12" fill="#2D3748"/>
+  
+  <!-- Tools -->
+  <rect x="460" y="355" width="15" height="3" fill="#4A5568"/>
+  <circle cx="465" cy="358" r="3" fill="#E53E3E"/>
+  
+  <!-- Customer -->
+  <circle cx="580" cy="310" r="7" fill="#D69E2E"/>
+  <rect x="577" y="317" width="6" height="20" fill="#4A5568"/>
+  <rect x="575" y="337" width="10" height="13" fill="#2D3748"/>
+  
+  <!-- Title -->
+  <text x="400" y="550" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2D3748">Mobile Tyre Service - We Come to You!</text>
+</svg>

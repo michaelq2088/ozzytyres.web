@@ -1,0 +1,141 @@
+@page "/gallery"
+@using ProTyres.Web.Components.UI
+@using static ProTyres.Web.Components.UI.ImageGallery
+@using Microsoft.AspNetCore.Components.Web
+
+<PageTitle>Service Gallery - ProTyres</PageTitle>
+
+<div class="container mx-auto px-4 py-8">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">Our Professional Services</h1>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Take a look at our state-of-the-art facilities and professional tyre services. 
+            We pride ourselves on delivering quality workmanship and excellent customer service.
+        </p>
+    </div>
+
+    <!-- Main Services Gallery -->
+    <div class="mb-12">
+        <ProTyres.Web.Components.UI.ImageGallery 
+            Title="Professional Tyre Services"
+            Images="_serviceImages"
+            GridClasses="grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            ThumbnailSize="300"
+            ShowCaptions="true" />
+    </div>
+
+    <!-- Service Categories -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-900">Mobile Service</h2>
+            <ProTyres.Web.Components.UI.ImageGallery 
+                Title=""
+                Images="_mobileServiceImages"
+                GridClasses="grid-cols-1 md:grid-cols-2"
+                ThumbnailSize="250"
+                ShowCaptions="true" />
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-900">Workshop Services</h2>
+            <ProTyres.Web.Components.UI.ImageGallery 
+                Title=""
+                Images="_workshopImages"
+                GridClasses="grid-cols-1 md:grid-cols-2"
+                ThumbnailSize="250"
+                ShowCaptions="true" />
+        </div>
+    </div>
+
+    <!-- Before/After Section -->
+    <div class="bg-gray-50 rounded-lg p-8 mb-12">
+        <h2 class="text-3xl font-semibold text-center mb-8 text-gray-900">Quality You Can See</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="text-center">
+                <h3 class="text-xl font-semibold mb-4 text-gray-800">Professional Installation</h3>
+                <ProTyres.Web.Components.UI.ResponsiveImage 
+                    Src="tyre-fitting.svg"
+                    Alt="Professional tyre installation process"
+                    ImageClasses="w-full h-64 object-cover rounded-lg shadow-md"
+                    Width="400"
+                    Height="300" />
+            </div>
+            <div class="text-center">
+                <h3 class="text-xl font-semibold mb-4 text-gray-800">Mobile Convenience</h3>
+                <ProTyres.Web.Components.UI.ResponsiveImage 
+                    Src="mobile-service.svg"
+                    Alt="Mobile tyre service at customer location"
+                    ImageClasses="w-full h-64 object-cover rounded-lg shadow-md"
+                    Width="400"
+                    Height="300" />
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="text-center p-6 bg-white rounded-lg shadow-md">
+            <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Quality Guaranteed</h3>
+            <p class="text-gray-600">All our work comes with a comprehensive warranty and satisfaction guarantee.</p>
+        </div>
+
+        <div class="text-center p-6 bg-white rounded-lg shadow-md">
+            <div class="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Fast Service</h3>
+            <p class="text-gray-600">Most services completed within the hour. Mobile service available 24/7.</p>
+        </div>
+
+        <div class="text-center p-6 bg-white rounded-lg shadow-md">
+            <div class="bg-purple-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold mb-2">Expert Team</h3>
+            <p class="text-gray-600">Certified technicians with years of experience in tyre fitting and maintenance.</p>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<GalleryImage> _serviceImages = new();
+    private List<GalleryImage> _mobileServiceImages = new();
+    private List<GalleryImage> _workshopImages = new();
+
+    protected override void OnInitialized()
+    {
+        InitializeGalleryImages();
+    }
+
+    private void InitializeGalleryImages()
+    {
+        _serviceImages = new List<GalleryImage>
+        {
+            new() { Path = "tyre-fitting.svg", Alt = "Professional tyre fitting", Caption = "Expert tyre installation using latest equipment", Category = "Installation" },
+            new() { Path = "mobile-service.svg", Alt = "Mobile tyre service", Caption = "Convenient mobile service at your location", Category = "Mobile" },
+            new() { Path = "hero-tyres.jpg", Alt = "Tyre service facility", Caption = "State-of-the-art service facility", Category = "Facility" },
+            new() { Path = "placeholder.svg", Alt = "Wheel alignment", Caption = "Precision wheel alignment service", Category = "Alignment" }
+        };
+
+        _mobileServiceImages = new List<GalleryImage>
+        {
+            new() { Path = "mobile-service.svg", Alt = "Mobile unit", Caption = "Fully equipped mobile service van", Category = "Mobile" },
+            new() { Path = "placeholder.svg", Alt = "Roadside service", Caption = "Emergency roadside assistance", Category = "Emergency" }
+        };
+
+        _workshopImages = new List<GalleryImage>
+        {
+            new() { Path = "tyre-fitting.svg", Alt = "Workshop", Caption = "Modern workshop facilities", Category = "Workshop" },
+            new() { Path = "hero-tyres.jpg", Alt = "Equipment", Caption = "Professional tyre fitting equipment", Category = "Equipment" }
+        };
+    }
+}

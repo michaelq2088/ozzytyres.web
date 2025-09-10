@@ -1,0 +1,174 @@
+@page "/demo/deep-link"
+@page "/demo/deep-link/{category}"
+@page "/demo/deep-link/{category}/{id:int}"
+@using Microsoft.AspNetCore.Components.Web
+@using ProTyres.Web.Services.Interfaces
+@using ProTyres.Web.Extensions
+@inject INavigationService NavigationService
+
+<PageTitle>Deep Link Demo - ProTyres</PageTitle>
+
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">Deep Link & Navigation Demo</h1>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Current State Card -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-xl font-semibold mb-4">Current Navigation State</h2>
+                <div class="space-y-2 text-sm">
+                    <div><strong>Category:</strong> @(Category ?? "None")</div>
+                    <div><strong>ID:</strong> @(Id?.ToString() ?? "None")</div>
+                    <div><strong>Current Route:</strong> @NavigationService.GetCurrentRoute()</div>
+                    <div><strong>Full URI:</strong> @NavigationService.GetCurrentUri()</div>
+                </div>
+                
+                @if (_queryParams.Count > 0)
+                {
+                    <div class="mt-4">
+                        <h3 class="font-semibold mb-2">Query Parameters:</h3>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            @foreach (var param in _queryParams)
+                            {
+                                <li><strong>@param.Key:</strong> @param.Value</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+
+            <!-- Navigation Actions Card -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-xl font-semibold mb-4">Navigation Actions</h2>
+                <div class="space-y-3">
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition duration-200"
+                            @onclick="@(() => NavigateToCategory("electronics"))">
+                        Navigate to Electronics
+                    </button>
+                    <button class="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition duration-200"
+                            @onclick="@(() => NavigateToItem("automotive", 123))">
+                        Navigate to Automotive Item #123
+                    </button>
+                    <button class="w-full bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded transition duration-200"
+                            @onclick="NavigateWithQuery">
+                        Add Query Parameters
+                    </button>
+                    <button class="w-full bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded transition duration-200"
+                            @onclick="NavigateWithTypedParams">
+                        Navigate with Typed Parameters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Route Pattern Examples -->
+        <div class="mt-8 bg-gray-50 rounded-lg p-6">
+            <h3 class="text-lg font-semibold mb-4">Supported Route Patterns</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                <div class="bg-white p-3 rounded">
+                    <strong>Base Route:</strong><br/>
+                    <code class="text-blue-600">/demo/deep-link</code>
+                </div>
+                <div class="bg-white p-3 rounded">
+                    <strong>With Category:</strong><br/>
+                    <code class="text-blue-600">/demo/deep-link/electronics</code>
+                </div>
+                <div class="bg-white p-3 rounded">
+                    <strong>With Category & ID:</strong><br/>
+                    <code class="text-blue-600">/demo/deep-link/automotive/123</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Breadcrumb Info -->
+        <div class="mt-6 bg-blue-50 rounded-lg p-6">
+            <h3 class="text-lg font-semibold mb-4">Current Breadcrumb Path</h3>
+            <div class="flex items-center space-x-2 text-sm">
+                @foreach (var (breadcrumb, index) in _breadcrumbs.Select((b, i) => (b, i)))
+                {
+                    @if (index > 0)
+                    {
+                        <span class="text-gray-400">→</span>
+                    }
+                    <span class="@(breadcrumb.IsActive ? "font-semibold text-blue-600" : "text-gray-600")">
+                        @breadcrumb.Title
+                    </span>
+                }
+            </div>
+        </div>
+
+        <!-- Navigation History Demo -->
+        <div class="mt-6 bg-green-50 rounded-lg p-6">
+            <h3 class="text-lg font-semibold mb-4">Browser History</h3>
+            <div class="flex gap-4">
+                <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded transition duration-200"
+                        @onclick="() => NavigationService.NavigateBackAsync()">
+                    ← Go Back
+                </button>
+                <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded transition duration-200"
+                        @onclick="@(() => NavigationService.NavigateTo("/"))">
+                    🏠 Go Home
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string? Category { get; set; }
+    [Parameter] public int? Id { get; set; }
+    
+    private Dictionary<string, string> _queryParams = new();
+    private List<BreadcrumbItem> _breadcrumbs = new();
+
+    protected override void OnInitialized()
+    {
+        UpdateState();
+        NavigationService.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, string location)
+    {
+        UpdateState();
+        StateHasChanged();
+    }
+
+    private void UpdateState()
+    {
+        _queryParams = NavigationService.GetQueryParameters();
+        _breadcrumbs = NavigationService.GetBreadcrumbs();
+    }
+
+    private void NavigateToCategory(string category)
+    {
+        NavigationService.NavigateTo($"/demo/deep-link/{category}");
+    }
+
+    private void NavigateToItem(string category, int id)
+    {
+        NavigationService.NavigateTo($"/demo/deep-link/{category}/{id}");
+    }
+
+    private void NavigateWithQuery()
+    {
+        var queryParams = new Dictionary<string, string>
+        {
+            ["filter"] = "active",
+            ["sort"] = "name",
+            ["page"] = "1",
+            ["timestamp"] = DateTimeOffset.UtcNow.ToString("yyyy-MM-dd HH:mm:ss")
+        };
+        NavigationService.NavigateToWithQuery(NavigationService.GetCurrentRoute(), queryParams);
+    }
+
+    private void NavigateWithTypedParams()
+    {
+        var parameters = new { category = "tyres", id = Random.Shared.Next(1, 1000) };
+        NavigationService.NavigateTo("/demo/deep-link", parameters);
+    }
+
+    public void Dispose()
+    {
+        NavigationService.LocationChanged -= OnLocationChanged;
+    }
+}

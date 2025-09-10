@@ -1,0 +1,22 @@
+﻿@using ProTyres.Web.Components.Layout
+@using ProTyres.Web.Components.Shared
+@using ProTyres.Web.Services.Interfaces
+@inherits LayoutComponentBase
+@inject INavigationService NavigationService
+
+<div class="min-h-screen bg-background text-foreground">
+    <Header />
+    
+    @if (!NavigationService.IsCurrentRoute("/"))
+    {
+        <div class="container mx-auto px-4 pt-4">
+            <Breadcrumb />
+        </div>
+    }
+    
+    <main>
+        @Body
+    </main>
+    
+    <Footer />
+</div>

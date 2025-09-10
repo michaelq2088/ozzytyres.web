@@ -1,0 +1,18 @@
+﻿<div class="@GetCardClasses()">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string GetCardClasses()
+    {
+        var baseClasses = "rounded-lg border bg-card text-card-foreground shadow-card";
+        var additionalClasses = AdditionalAttributes?.ContainsKey("class") == true 
+            ? AdditionalAttributes["class"]?.ToString() ?? "" 
+            : "";
+        
+        return $"{baseClasses} {additionalClasses}".Trim();
+    }
+}

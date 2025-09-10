@@ -1,0 +1,10 @@
+﻿<div class="@CssClass">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? @class { get; set; }
+    
+    private string CssClass => $"flex flex-col space-y-1.5 p-6 {@class}".Trim();
+}

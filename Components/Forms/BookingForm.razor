@@ -1,0 +1,227 @@
+﻿@using ProTyres.Web.Components.UI
+@using ProTyres.Web.Models.DTOs
+@using ProTyres.Web.Services.Interfaces
+@using Microsoft.AspNetCore.Components.Forms
+@inject IFormValidationService ValidationService
+@inject INotificationService NotificationService
+@inject ILogger<BookingForm> Logger
+
+<EditForm Model="@BookingRequest" OnValidSubmit="@HandleValidSubmit" class="space-y-6">
+    <DataAnnotationsValidator />
+    
+    <div class="grid md:grid-cols-2 gap-6">
+        <!-- Personal Information -->
+        <Card class="p-6">
+            <CardHeader class="pb-4">
+                <CardTitle class="text-lg text-foreground">Personal Information</CardTitle>
+            </CardHeader>
+            <CardContent Class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-foreground mb-2">Full Name *</label>
+                    <InputText @bind-Value="BookingRequest.CustomerName" 
+                              class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                              placeholder="Enter your full name" />
+                    <ValidationMessage For="@(() => BookingRequest.CustomerName)" class="text-destructive text-sm mt-1" />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-foreground mb-2">Email Address *</label>
+                    <InputText @bind-Value="BookingRequest.CustomerEmail" 
+                              type="email"
+                              class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                              placeholder="your.email@example.com" />
+                    <ValidationMessage For="@(() => BookingRequest.CustomerEmail)" class="text-destructive text-sm mt-1" />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-foreground mb-2">Phone Number *</label>
+                    <InputText @bind-Value="BookingRequest.CustomerPhone" 
+                              type="tel"
+                              class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                              placeholder="07xxx xxx xxx" />
+                    <ValidationMessage For="@(() => BookingRequest.CustomerPhone)" class="text-destructive text-sm mt-1" />
+                </div>
+            </CardContent>
+        </Card>
+
+        <!-- Service & Timing -->
+        <Card class="p-6">
+            <CardHeader class="pb-4">
+                <CardTitle class="text-lg text-foreground">Service & Timing</CardTitle>
+            </CardHeader>
+            <CardContent Class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-foreground mb-2">Service Required *</label>
+                    <InputSelect @bind-Value="BookingRequest.ServiceId" 
+                               class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="">Select a service...</option>
+                        <option value="tyre-fitting">Tyre Fitting & Replacement</option>
+                        <option value="wheel-alignment">Wheel Alignment</option>
+                        <option value="wheel-balancing">Wheel Balancing</option>
+                        <option value="puncture-repair">Puncture Repair</option>
+                        <option value="health-check">Tyre Health Check</option>
+                        <option value="commercial">Commercial Services</option>
+                    </InputSelect>
+                    <ValidationMessage For="@(() => BookingRequest.ServiceId)" class="text-destructive text-sm mt-1" />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-foreground mb-2">Preferred Date *</label>
+                    <InputDate @bind-Value="BookingRequest.RequestedDate" 
+                              min="@DateTime.Today.ToString("yyyy-MM-dd")"
+                              class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" />
+                    <ValidationMessage For="@(() => BookingRequest.RequestedDate)" class="text-destructive text-sm mt-1" />
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-foreground mb-2">Preferred Time</label>
+                    <InputSelect @bind-Value="SelectedTimeSlot" 
+                               class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="">Select time...</option>
+                        <option value="09:00">9:00 AM</option>
+                        <option value="10:00">10:00 AM</option>
+                        <option value="11:00">11:00 AM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="14:00">2:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="16:00">4:00 PM</option>
+                    </InputSelect>
+                </div>
+            </CardContent>
+        </Card>
+    </div>
+
+    <!-- Vehicle Information -->
+    <Card class="p-6">
+        <CardHeader class="pb-4">
+            <CardTitle class="text-lg text-foreground">Vehicle Information</CardTitle>
+        </CardHeader>
+        <CardContent Class="grid md:grid-cols-3 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-foreground mb-2">Registration</label>
+                <InputText @bind-Value="BookingRequest.VehicleRegistration" 
+                          class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                          placeholder="AB12 CDE" />
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-foreground mb-2">Make</label>
+                <InputText @bind-Value="BookingRequest.VehicleMake" 
+                          class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                          placeholder="Toyota, BMW, etc." />
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-foreground mb-2">Model</label>
+                <InputText @bind-Value="BookingRequest.VehicleModel" 
+                          class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                          placeholder="Corolla, X3, etc." />
+            </div>
+        </CardContent>
+    </Card>
+
+    <!-- Additional Notes -->
+    <Card class="p-6">
+        <CardHeader class="pb-4">
+            <CardTitle class="text-lg text-foreground">Additional Information</CardTitle>
+        </CardHeader>
+        <CardContent>
+            <label class="block text-sm font-medium text-foreground mb-2">Notes (Optional)</label>
+            <InputTextArea @bind-Value="BookingRequest.Notes" 
+                          rows="4"
+                          class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
+                          placeholder="Any additional information about your requirements..." />
+        </CardContent>
+    </Card>
+
+    <!-- Submit Button -->
+    <div class="flex justify-end space-x-4">
+        <Button type="button" Variant="outline" @onclick="ResetForm">
+            Clear Form
+        </Button>
+        <Button type="submit" Size="lg" disabled="@IsSubmitting">
+            @if (IsSubmitting)
+            {
+                <span class="inline-flex items-center">
+                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Submitting...
+                </span>
+            }
+            else
+            {
+                <span>Book Service</span>
+            }
+        </Button>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter] public EventCallback<BookingRequestDto> OnBookingSubmitted { get; set; }
+    
+    private BookingRequestDto BookingRequest = new();
+    private bool IsSubmitting = false;
+    private string SelectedTimeSlot = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        ResetForm();
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        IsSubmitting = true;
+        StateHasChanged();
+
+        try
+        {
+            // Parse selected time slot
+            if (!string.IsNullOrEmpty(SelectedTimeSlot))
+            {
+                BookingRequest.RequestedTime = SelectedTimeSlot;
+            }
+
+            // Additional validation
+            var validationResults = await ValidationService.ValidateAsync(BookingRequest);
+            
+            if (validationResults.Any())
+            {
+                foreach (var error in validationResults)
+                {
+                    await NotificationService.ShowErrorAsync(error.ErrorMessage ?? "Validation error");
+                }
+                return;
+            }
+
+            // Trigger the callback to parent component
+            await OnBookingSubmitted.InvokeAsync(BookingRequest);
+            
+            await NotificationService.ShowSuccessAsync("Booking request submitted successfully!");
+            ResetForm();
+            
+            Logger.LogInformation("Booking form submitted for {CustomerName}", BookingRequest.CustomerName);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error submitting booking form");
+            await NotificationService.ShowErrorAsync("An error occurred while submitting your booking. Please try again.");
+        }
+        finally
+        {
+            IsSubmitting = false;
+            StateHasChanged();
+        }
+    }
+
+    private void ResetForm()
+    {
+        BookingRequest = new BookingRequestDto
+        {
+            RequestedDate = DateTime.Today.AddDays(1) // Default to tomorrow
+        };
+        SelectedTimeSlot = string.Empty;
+        StateHasChanged();
+    }
+}

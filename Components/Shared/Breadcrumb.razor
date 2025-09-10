@@ -1,0 +1,64 @@
+@using ProTyres.Web.Services.Interfaces
+@inject INavigationService NavigationService
+@implements IDisposable
+
+<nav aria-label="Breadcrumb" class="breadcrumb-nav mb-4">
+    <ol class="flex items-center space-x-2 text-sm text-gray-600">
+        @foreach (var (item, index) in _breadcrumbs.Select((item, index) => (item, index)))
+        {
+            <li class="flex items-center">
+                @if (index > 0)
+                {
+                    <svg class="w-4 h-4 mx-2 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 111.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                    </svg>
+                }
+                
+                @if (item.IsActive)
+                {
+                    <span class="font-medium text-gray-900" aria-current="page">@item.Title</span>
+                }
+                else
+                {
+                    <a href="@item.Url" 
+                       class="hover:text-blue-600 transition-colors duration-200"
+                       @onclick="() => NavigateToItem(item.Url)"
+                       @onclick:preventDefault="true">
+                        @item.Title
+                    </a>
+                }
+            </li>
+        }
+    </ol>
+</nav>
+
+@code {
+    private List<BreadcrumbItem> _breadcrumbs = new();
+
+    protected override void OnInitialized()
+    {
+        UpdateBreadcrumbs();
+        NavigationService.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, string location)
+    {
+        UpdateBreadcrumbs();
+        StateHasChanged();
+    }
+
+    private void UpdateBreadcrumbs()
+    {
+        _breadcrumbs = NavigationService.GetBreadcrumbs();
+    }
+
+    private void NavigateToItem(string url)
+    {
+        NavigationService.NavigateTo(url);
+    }
+
+    public void Dispose()
+    {
+        NavigationService.LocationChanged -= OnLocationChanged;
+    }
+}

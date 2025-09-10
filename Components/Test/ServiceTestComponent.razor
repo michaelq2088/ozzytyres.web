@@ -1,0 +1,278 @@
+﻿@using ProTyres.Web.Services.Interfaces
+@using ProTyres.Web.Models.Domain
+@using ProTyres.Web.Models.Dto
+@inject IBusinessLogicService BusinessLogicService
+@inject IAppStateService AppStateService
+@inject INotificationService NotificationService
+@inject IConfigurationService ConfigurationService
+@inject ILogger<ServiceTestComponent> Logger
+
+<div class="p-6 max-w-4xl mx-auto bg-white rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Service Layer Integration Test</h2>
+    
+    <div class="grid gap-4 md:grid-cols-2">
+        <div class="space-y-4">
+            <h3 class="text-lg font-semibold text-gray-800">Service Tests</h3>
+            
+            <button @onclick="TestGetServices" 
+                    class="w-full px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50"
+                    disabled="@isLoading">
+                Test Get Services
+            </button>
+            
+            <button @onclick="TestAppState" 
+                    class="w-full px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 disabled:opacity-50"
+                    disabled="@isLoading">
+                Test App State Service
+            </button>
+            
+            <button @onclick="TestConfiguration" 
+                    class="w-full px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 disabled:opacity-50"
+                    disabled="@isLoading">
+                Test Configuration Service
+            </button>
+            
+            <button @onclick="TestValidation" 
+                    class="w-full px-4 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700 disabled:opacity-50"
+                    disabled="@isLoading">
+                Test Validation Service
+            </button>
+        </div>
+        
+        <div class="space-y-4">
+            <h3 class="text-lg font-semibold text-gray-800">Test Results</h3>
+            
+            @if (isLoading)
+            {
+                <div class="flex items-center justify-center p-4">
+                    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                    <span class="ml-2 text-gray-600">Running tests...</span>
+                </div>
+            }
+            
+            <div class="max-h-96 overflow-y-auto bg-gray-50 p-4 rounded-md border">
+                @foreach (var result in testResults)
+                {
+                    <div class="mb-2 p-2 rounded @(result.IsSuccess ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800")">
+                        <div class="font-semibold">@result.TestName</div>
+                        <div class="text-sm">@result.Message</div>
+                        <div class="text-xs text-gray-500">@result.Timestamp.ToString("HH:mm:ss")</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-6 pt-6 border-t border-gray-200">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Current State</h3>
+        
+        <div class="grid gap-4 md:grid-cols-2">
+            <div class="bg-gray-50 p-4 rounded-md">
+                <h4 class="font-semibold text-gray-700 mb-2">App State</h4>
+                <div class="text-sm space-y-1">
+                    <div>Theme: @(AppStateService.IsDarkMode ? "Dark" : "Light")</div>
+                    <div>Is Loading: @AppStateService.IsLoading</div>
+                    <div>Language: @AppStateService.CurrentLanguage</div>
+                    <div>Current Page: @AppStateService.CurrentPage</div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 p-4 rounded-md">
+                <h4 class="font-semibold text-gray-700 mb-2">Configuration</h4>
+                <div class="text-sm space-y-1">
+                    <div>Company: @companyName</div>
+                    <div>API Base: @apiBaseUrl</div>
+                    <div>Contact Email: @contactEmail</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool isLoading = false;
+    private List<TestResult> testResults = new();
+    private string companyName = "";
+    private string apiBaseUrl = "";
+    private string contactEmail = "";
+
+    public class TestResult
+    {
+        public string TestName { get; set; } = string.Empty;
+        public string Message { get; set; } = string.Empty;
+        public bool IsSuccess { get; set; }
+        public DateTime Timestamp { get; set; } = DateTime.Now;
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Load configuration values
+        companyName = await ConfigurationService.GetValueAsync<string>("CompanyName") ?? "N/A";
+        apiBaseUrl = await ConfigurationService.GetValueAsync<string>("ApiBaseUrl") ?? "N/A";
+        contactEmail = await ConfigurationService.GetValueAsync<string>("ContactEmail") ?? "N/A";
+        
+        // Subscribe to state changes
+        AppStateService.StateChanged += StateHasChanged;
+    }
+
+    private async Task TestGetServices()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            var result = await BusinessLogicService.GetServicesAsync();
+            
+            if (result.IsSuccess)
+            {
+                var count = result.Data?.Count() ?? 0;
+                AddTestResult("Get Services", $"Successfully retrieved {count} services", true);
+            }
+            else
+            {
+                AddTestResult("Get Services", $"Failed: {result.ErrorMessage}", false);
+            }
+        }
+        catch (Exception ex)
+        {
+            AddTestResult("Get Services", $"Exception: {ex.Message}", false);
+            Logger.LogError(ex, "Test GetServices failed");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task TestAppState()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            await AppStateService.SetLoadingAsync(true);
+            await Task.Delay(1000); // Simulate loading
+            await AppStateService.SetLoadingAsync(false);
+            
+            await AppStateService.SetCurrentPageAsync("test-page");
+            await AppStateService.SetDarkModeAsync(!AppStateService.IsDarkMode);
+            
+            AddTestResult("App State Service", "Successfully tested state management operations", true);
+        }
+        catch (Exception ex)
+        {
+            AddTestResult("App State Service", $"Exception: {ex.Message}", false);
+            Logger.LogError(ex, "Test AppState failed");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task TestConfiguration()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            var testKey = "TestConfiguration";
+            var testValue = $"Test value - {DateTime.Now:HH:mm:ss}";
+            
+            await ConfigurationService.SetValueAsync(testKey, testValue);
+            var retrievedValue = await ConfigurationService.GetValueAsync<string>(testKey);
+            
+            if (retrievedValue == testValue)
+            {
+                AddTestResult("Configuration Service", "Successfully set and retrieved configuration value", true);
+            }
+            else
+            {
+                AddTestResult("Configuration Service", "Configuration value mismatch", false);
+            }
+        }
+        catch (Exception ex)
+        {
+            AddTestResult("Configuration Service", $"Exception: {ex.Message}", false);
+            Logger.LogError(ex, "Test Configuration failed");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task TestValidation()
+    {
+        isLoading = true;
+        StateHasChanged();
+
+        try
+        {
+            var bookingRequest = new BookingRequestDto
+            {
+                CustomerEmail = "test@example.com",
+                CustomerPhone = "07700900123",
+                CustomerPostcode = "SW1A 1AA",
+                CustomerName = "John Doe",
+                VehicleRegistration = "AB12 CDE",
+                ServiceId = 1,
+                PreferredDateTime = DateTime.Now.AddDays(1),
+                VehicleType = VehicleType.Car
+            };
+
+            var validationResult = await BusinessLogicService.ValidateBookingDetailsAsync(bookingRequest);
+            
+            if (validationResult.IsSuccess)
+            {
+                AddTestResult("Validation Service", "Successfully validated booking details", true);
+            }
+            else
+            {
+                AddTestResult("Validation Service", $"Validation failed: {validationResult.ErrorMessage}", false);
+            }
+        }
+        catch (Exception ex)
+        {
+            AddTestResult("Validation Service", $"Exception: {ex.Message}", false);
+            Logger.LogError(ex, "Test Validation failed");
+        }
+        finally
+        {
+            isLoading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void AddTestResult(string testName, string message, bool isSuccess)
+    {
+        testResults.Insert(0, new TestResult
+        {
+            TestName = testName,
+            Message = message,
+            IsSuccess = isSuccess
+        });
+
+        // Keep only last 10 results
+        if (testResults.Count > 10)
+        {
+            testResults.RemoveAt(testResults.Count - 1);
+        }
+
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        if (AppStateService != null)
+        {
+            AppStateService.StateChanged -= StateHasChanged;
+        }
+    }
+}

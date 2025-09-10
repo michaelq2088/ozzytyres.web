@@ -1,0 +1,174 @@
+@using ProTyres.Web.Services.Interfaces
+@using ProTyres.Web.Components.UI
+@inject IImageService ImageService
+
+<div class="image-gallery">
+    <h3 class="text-xl font-semibold mb-4 text-gray-900">@Title</h3>
+    
+    <div class="grid @GridClasses gap-4">
+        @foreach (var image in Images)
+        {
+            <div class="gallery-item group cursor-pointer" @onclick="() => OpenLightbox(image)">
+                <div class="relative overflow-hidden rounded-lg shadow-md transition-transform duration-300 group-hover:scale-105">
+                    <ProTyres.Web.Components.UI.ResponsiveImage 
+                        Src="@image.Path"
+                        Alt="@image.Alt"
+                        Width="@ThumbnailSize"
+                        Height="@ThumbnailSize"
+                        ImageClasses="w-full h-48 object-cover transition-opacity duration-300 group-hover:opacity-90"
+                        LazyLoad="true" />
+                    
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>
+                    
+                    @if (ShowCaptions && !string.IsNullOrEmpty(image.Caption))
+                    {
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                            <p class="text-white text-sm font-medium">@image.Caption</p>
+                        </div>
+                    }
+                    
+                    <div class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div class="bg-white bg-opacity-80 rounded-full p-2">
+                            <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    
+    @if (ShowLoadMore && HasMoreImages)
+    {
+        <div class="text-center mt-6">
+            <button @onclick="LoadMoreImages" 
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition duration-200"
+                    disabled="@IsLoadingMore">
+                @if (IsLoadingMore)
+                {
+                    <span class="flex items-center">
+                        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Loading...
+                    </span>
+                }
+                else
+                {
+                    <text>Load More Images</text>
+                }
+            </button>
+        </div>
+    }
+</div>
+
+<!-- Lightbox Modal -->
+@if (ShowLightbox && SelectedImage != null)
+{
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90" @onclick="CloseLightbox">
+        <div class="relative max-w-4xl max-h-full p-4" @onclick:stopPropagation="true">
+            <button @onclick="CloseLightbox" class="absolute top-4 right-4 text-white hover:text-gray-300 z-10">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            
+            <ProTyres.Web.Components.UI.ResponsiveImage 
+                Src="@SelectedImage.Path"
+                Alt="@SelectedImage.Alt"
+                ImageClasses="max-w-full max-h-full object-contain"
+                LazyLoad="false" />
+            
+            @if (!string.IsNullOrEmpty(SelectedImage.Caption))
+            {
+                <div class="absolute bottom-4 left-4 right-4 text-center">
+                    <p class="text-white text-lg bg-black bg-opacity-50 rounded p-2">@SelectedImage.Caption</p>
+                </div>
+            }
+            
+            <!-- Navigation arrows -->
+            @if (Images.Count > 1)
+            {
+                <button @onclick="PreviousImage" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                
+                <button @onclick="NextImage" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-300">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public string Title { get; set; } = "Image Gallery";
+    [Parameter] public List<GalleryImage> Images { get; set; } = new();
+    [Parameter] public string GridClasses { get; set; } = "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+    [Parameter] public int ThumbnailSize { get; set; } = 400;
+    [Parameter] public bool ShowCaptions { get; set; } = true;
+    [Parameter] public bool ShowLoadMore { get; set; } = false;
+    [Parameter] public bool HasMoreImages { get; set; } = false;
+    [Parameter] public EventCallback OnLoadMore { get; set; }
+
+    private bool ShowLightbox = false;
+    private GalleryImage? SelectedImage = null;
+    private int SelectedImageIndex = 0;
+    private bool IsLoadingMore = false;
+
+    private void OpenLightbox(GalleryImage image)
+    {
+        SelectedImage = image;
+        SelectedImageIndex = Images.IndexOf(image);
+        ShowLightbox = true;
+    }
+
+    private void CloseLightbox()
+    {
+        ShowLightbox = false;
+        SelectedImage = null;
+    }
+
+    private void NextImage()
+    {
+        if (Images.Count > 0)
+        {
+            SelectedImageIndex = (SelectedImageIndex + 1) % Images.Count;
+            SelectedImage = Images[SelectedImageIndex];
+        }
+    }
+
+    private void PreviousImage()
+    {
+        if (Images.Count > 0)
+        {
+            SelectedImageIndex = SelectedImageIndex > 0 ? SelectedImageIndex - 1 : Images.Count - 1;
+            SelectedImage = Images[SelectedImageIndex];
+        }
+    }
+
+    private async Task LoadMoreImages()
+    {
+        if (!IsLoadingMore && OnLoadMore.HasDelegate)
+        {
+            IsLoadingMore = true;
+            await OnLoadMore.InvokeAsync();
+            IsLoadingMore = false;
+        }
+    }
+
+    public class GalleryImage
+    {
+        public string Path { get; set; } = string.Empty;
+        public string Alt { get; set; } = string.Empty;
+        public string Caption { get; set; } = string.Empty;
+        public string Category { get; set; } = string.Empty;
+        public DateTime DateTaken { get; set; } = DateTime.Now;
+    }
+}

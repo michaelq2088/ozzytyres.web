@@ -1,0 +1,10 @@
+﻿<h3 class="@CssClass">
+    @ChildContent
+</h3>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? @class { get; set; }
+    
+    private string CssClass => $"text-2xl font-semibold leading-none tracking-tight {@class}".Trim();
+}

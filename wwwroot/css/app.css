@@ -1,0 +1,152 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Automotive Tyres Business Design System - Professional & Trustworthy
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 220 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 15%;
+
+    /* Deep automotive blue as primary */
+    --primary: 214 60% 25%;
+    --primary-foreground: 0 0% 98%;
+    
+    /* Professional orange accent */
+    --automotive-orange: 25 95% 50%;
+    --automotive-orange-foreground: 0 0% 98%;
+
+    /* Light grey secondary */
+    --secondary: 210 15% 95%;
+    --secondary-foreground: 220 15% 15%;
+
+    --muted: 210 15% 92%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 210 15% 90%;
+    --accent-foreground: 220 15% 15%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 210 15% 88%;
+    --input: 210 15% 88%;
+    --ring: 214 60% 25%;
+
+    --radius: 0.75rem;
+    
+    /* Custom automotive gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(214 60% 25%), hsl(214 50% 35%));
+    --gradient-accent: linear-gradient(90deg, hsl(25 95% 50%), hsl(35 90% 55%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 98%), hsl(210 15% 95%));
+    
+    /* Professional shadows */
+    --shadow-professional: 0 4px 20px hsl(220 15% 15% / 0.1);
+    --shadow-card: 0 2px 12px hsl(220 15% 15% / 0.08);
+    --shadow-button: 0 2px 8px hsl(214 60% 25% / 0.25);
+    
+    /* Smooth transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.15s ease-out;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 210 15% 92%;
+    --card: 220 20% 10%;
+    --card-foreground: 210 15% 92%;
+    --popover: 220 20% 10%;
+    --popover-foreground: 210 15% 92%;
+    --primary: 214 60% 55%;
+    --primary-foreground: 220 20% 8%;
+    --automotive-orange: 25 95% 60%;
+    --automotive-orange-foreground: 220 20% 8%;
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 210 15% 92%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 210 10% 65%;
+    --accent: 220 15% 20%;
+    --accent-foreground: 210 15% 92%;
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 210 15% 92%;
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 214 60% 55%;
+    --gradient-hero: linear-gradient(135deg, hsl(214 60% 35%), hsl(214 50% 45%));
+    --gradient-accent: linear-gradient(90deg, hsl(25 95% 60%), hsl(35 90% 65%));
+    --gradient-subtle: linear-gradient(180deg, hsl(220 20% 8%), hsl(220 15% 15%));
+    --shadow-professional: 0 4px 20px hsl(0 0% 0% / 0.4);
+    --shadow-card: 0 2px 12px hsl(0 0% 0% / 0.3);
+    --shadow-button: 0 2px 8px hsl(214 60% 25% / 0.4);
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 210 15% 92%;
+    --sidebar-primary: 210 15% 92%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 210 15% 92%;
+    --sidebar-border: 220 15% 22%;
+    --sidebar-ring: 214 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom utility classes for smooth transitions and gradients */
+@layer utilities {
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-fast {
+    transition: var(--transition-fast);
+  }
+  
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .bg-gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .bg-gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  
+  .shadow-professional {
+    box-shadow: var(--shadow-professional);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-button {
+    box-shadow: var(--shadow-button);
+  }
+}

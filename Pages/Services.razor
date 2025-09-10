@@ -1,0 +1,175 @@
+@page "/services"
+@page "/services/{serviceId:int}"
+@page "/services/{serviceId:int}/details"
+@using ProTyres.Web.Services.Interfaces
+@using ProTyres.Web.Components.Shared
+@inject INavigationService NavigationService
+
+<PageTitle>Services @(ServiceId.HasValue ? $"- Service {ServiceId}" : "") - ProTyres</PageTitle>
+
+<Breadcrumb />
+
+<div class="container mx-auto px-4 py-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-6">
+            @if (ServiceId.HasValue)
+            {
+                <text>Service Details - ID: @ServiceId</text>
+            }
+            else
+            {
+                <text>Our Services</text>
+            }
+        </h1>
+
+        @if (ServiceId.HasValue)
+        {
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+                <h2 class="text-xl font-semibold mb-4">Service Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <strong>Service ID:</strong> @ServiceId
+                    </div>
+                    <div>
+                        <strong>Route:</strong> @NavigationService.GetCurrentRoute()
+                    </div>
+                </div>
+                
+                @if (_queryParams.Count > 0)
+                {
+                    <div class="mt-4">
+                        <h3 class="font-semibold mb-2">Query Parameters:</h3>
+                        <ul class="list-disc list-inside space-y-1">
+                            @foreach (var param in _queryParams)
+                            {
+                                <li><strong>@param.Key:</strong> @param.Value</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+
+            <div class="flex gap-4 mb-6">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition duration-200"
+                        @onclick="NavigateToServicesHome">
+                    Back to Services
+                </button>
+                <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition duration-200"
+                        @onclick="AddQueryParams">
+                    Add Query Parameters
+                </button>
+                <button class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded transition duration-200"
+                        @onclick="() => NavigationService.NavigateBackAsync()">
+                    Go Back
+                </button>
+            </div>
+        }
+        else
+        {
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @for (int i = 1; i <= 6; i++)
+                {
+                    <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition duration-200">
+                        <h3 class="text-lg font-semibold mb-2">Service @i</h3>
+                        <p class="text-gray-600 mb-4">Description for service @i with professional tire services.</p>
+                        <div class="flex gap-2">
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition duration-200"
+                                    @onclick="() => ViewService(i)">
+                                View Details
+                            </button>
+                            <button class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm transition duration-200"
+                                    @onclick="() => ViewServiceWithDetails(i)">
+                                Full Details
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        <div class="mt-8 bg-gray-50 rounded-lg p-6">
+            <h3 class="text-lg font-semibold mb-4">Navigation Demo</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h4 class="font-semibold mb-2">Current Route Info:</h4>
+                    <ul class="list-disc list-inside space-y-1 text-sm">
+                        <li><strong>Current URI:</strong> @NavigationService.GetCurrentUri()</li>
+                        <li><strong>Current Route:</strong> @NavigationService.GetCurrentRoute()</li>
+                        <li><strong>Is Services Route:</strong> @NavigationService.IsCurrentRoute("/services*")</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-2">Navigation Actions:</h4>
+                    <div class="space-y-2">
+                        <button class="w-full bg-purple-600 hover:bg-purple-700 text-white px-3 py-2 rounded text-sm transition duration-200"
+                                @onclick="NavigateWithParameters">
+                            Navigate with Parameters
+                        </button>
+                        <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded text-sm transition duration-200"
+                                @onclick="NavigateWithQuery">
+                            Navigate with Query
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public int? ServiceId { get; set; }
+    
+    private Dictionary<string, string> _queryParams = new();
+
+    protected override void OnInitialized()
+    {
+        _queryParams = NavigationService.GetQueryParameters();
+    }
+
+    private void ViewService(int serviceId)
+    {
+        NavigationService.NavigateTo($"/services/{serviceId}");
+    }
+
+    private void ViewServiceWithDetails(int serviceId)
+    {
+        NavigationService.NavigateTo($"/services/{serviceId}/details");
+    }
+
+    private void NavigateToServicesHome()
+    {
+        NavigationService.NavigateTo("/services");
+    }
+
+    private void AddQueryParams()
+    {
+        var queryParams = new Dictionary<string, string>
+        {
+            ["filter"] = "premium",
+            ["sort"] = "price",
+            ["page"] = "1"
+        };
+        
+        var currentRoute = ServiceId.HasValue ? $"/services/{ServiceId}" : "/services";
+        NavigationService.NavigateToWithQuery(currentRoute, queryParams);
+    }
+
+    private void NavigateWithParameters()
+    {
+        var parameters = new Dictionary<string, object>
+        {
+            ["serviceId"] = Random.Shared.Next(1, 100)
+        };
+        NavigationService.NavigateToWithParameters("/services", parameters);
+    }
+
+    private void NavigateWithQuery()
+    {
+        var queryParams = new Dictionary<string, string>
+        {
+            ["demo"] = "true",
+            ["timestamp"] = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString()
+        };
+        NavigationService.NavigateToWithQuery("/services", queryParams);
+    }
+}

@@ -1,0 +1,131 @@
+@using ProTyres.Web.Services.Interfaces
+@inject IImageService ImageService
+
+<div class="@ContainerClasses">
+    @if (IsLoading)
+    {
+        <div class="image-skeleton animate-pulse bg-gray-200 @ImageClasses" style="@StyleAttribute">
+            <div class="flex items-center justify-center h-full">
+                <svg class="w-8 h-8 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
+                </svg>
+            </div>
+        </div>
+    }
+    else if (_imageExists)
+    {
+        <img src="@_imageUrl" 
+             srcset="@_srcSet" 
+             sizes="@Sizes"
+             alt="@Alt" 
+             class="@ImageClasses" 
+             style="@StyleAttribute"
+             loading="@(LazyLoad ? "lazy" : "eager")"
+             @onload="OnImageLoad"
+             @onerror="OnImageError" />
+    }
+    else
+    {
+        <div class="image-error flex items-center justify-center @ImageClasses bg-gray-100" style="@StyleAttribute">
+            <div class="text-center text-gray-500">
+                <svg class="w-12 h-12 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                </svg>
+                <p class="text-sm">Image not found</p>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Src { get; set; } = string.Empty;
+    [Parameter] public string Alt { get; set; } = string.Empty;
+    [Parameter] public int? Width { get; set; }
+    [Parameter] public int? Height { get; set; }
+    [Parameter] public int Quality { get; set; } = 85;
+    [Parameter] public bool LazyLoad { get; set; } = true;
+    [Parameter] public bool Responsive { get; set; } = true;
+    [Parameter] public string Sizes { get; set; } = "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw";
+    [Parameter] public string ImageClasses { get; set; } = "w-full h-auto";
+    [Parameter] public string ContainerClasses { get; set; } = string.Empty;
+    [Parameter] public string? StyleAttribute { get; set; }
+    [Parameter] public EventCallback OnLoad { get; set; }
+    [Parameter] public EventCallback<string> OnError { get; set; }
+
+    private string _imageUrl = string.Empty;
+    private string _srcSet = string.Empty;
+    private bool _imageExists = true;
+    private bool IsLoading = true;
+
+    protected override void OnInitialized()
+    {
+        LoadImage();
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (!string.IsNullOrEmpty(Src))
+        {
+            LoadImage();
+        }
+    }
+
+    private void LoadImage()
+    {
+        if (string.IsNullOrEmpty(Src))
+        {
+            _imageExists = false;
+            IsLoading = false;
+            return;
+        }
+
+        try
+        {
+            _imageExists = ImageService.ImageExists(Src);
+            
+            if (_imageExists)
+            {
+                _imageUrl = ImageService.GetImageUrl(Src, Width, Height, Quality);
+                
+                if (Responsive)
+                {
+                    _srcSet = ImageService.GetResponsiveImageSrcSet(Src);
+                }
+            }
+            else
+            {
+                _imageUrl = ImageService.GetImageUrl("placeholder.svg");
+            }
+
+            IsLoading = false;
+        }
+        catch (Exception)
+        {
+            _imageExists = false;
+            IsLoading = false;
+        }
+    }
+
+    private async Task OnImageLoad()
+    {
+        IsLoading = false;
+        if (OnLoad.HasDelegate)
+        {
+            await OnLoad.InvokeAsync();
+        }
+        StateHasChanged();
+    }
+
+    private async Task OnImageError()
+    {
+        _imageExists = false;
+        IsLoading = false;
+        if (OnError.HasDelegate)
+        {
+            await OnError.InvokeAsync($"Failed to load image: {Src}");
+        }
+        StateHasChanged();
+    }
+}
+
+

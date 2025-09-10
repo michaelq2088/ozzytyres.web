@@ -1,0 +1,112 @@
+﻿@using ProTyres.Web.Components.UI
+
+<section id="services" class="py-16 lg:py-24 bg-background">
+    <div class="container mx-auto px-4">
+        <div class="text-center space-y-4 mb-16">
+            <h2 class="text-3xl lg:text-4xl font-bold text-foreground">
+                Our Professional Services
+            </h2>
+            <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Comprehensive automotive tyre services delivered by certified technicians 
+                using state-of-the-art equipment and premium quality products.
+            </p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach (var service in ServicesList)
+            {
+                <Card class="shadow-card hover:shadow-professional transition-smooth border-border/50">
+                    <CardHeader class="pb-4">
+                        <div class="flex justify-between items-start mb-2">
+                            <CardTitle class="text-xl text-foreground">@service.Title</CardTitle>
+                            <span class="text-lg font-bold text-transparent bg-gradient-accent bg-clip-text">
+                                @service.Price
+                            </span>
+                        </div>
+                        <p class="text-muted-foreground text-sm leading-relaxed">
+                            @service.Description
+                        </p>
+                    </CardHeader>
+                    <CardContent Class="pt-0">
+                        <ul class="space-y-2 mb-6">
+                            @foreach (var feature in service.Features)
+                            {
+                                <li class="flex items-center text-sm text-muted-foreground">
+                                    <span class="w-4 h-4 bg-gradient-accent rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                        <span class="text-white text-xs"></span>
+                                    </span>
+                                    @feature
+                                </li>
+                            }
+                        </ul>
+                        <Button Variant="outline" class="w-full">
+                            Learn More
+                        </Button>
+                    </CardContent>
+                </Card>
+            }
+        </div>
+        
+        <div class="text-center mt-12">
+            <Button Size="lg" class="shadow-button">
+                View All Services
+            </Button>
+        </div>
+    </div>
+</section>
+
+@code {
+    public class ServiceModel
+    {
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+        public List<string> Features { get; set; } = new();
+        public string Price { get; set; } = "";
+    }
+
+    private List<ServiceModel> ServicesList = new()
+    {
+        new ServiceModel
+        {
+            Title = "Tyre Fitting & Replacement",
+            Description = "Expert installation of new tyres with precision balancing and alignment check.",
+            Features = new List<string> { "All major brands", "Mobile service available", "Warranty included" },
+            Price = "From 45"
+        },
+        new ServiceModel
+        {
+            Title = "Wheel Alignment",
+            Description = "Computerized wheel alignment to ensure optimal handling and tyre longevity.",
+            Features = new List<string> { "Latest equipment", "Before/after report", "Guaranteed accuracy" },
+            Price = "From 35"
+        },
+        new ServiceModel
+        {
+            Title = "Wheel Balancing",
+            Description = "Professional wheel balancing to eliminate vibrations and uneven wear.",
+            Features = new List<string> { "High precision", "Road force variation", "Quick turnaround" },
+            Price = "From 25"
+        },
+        new ServiceModel
+        {
+            Title = "Puncture Repair",
+            Description = "Fast and reliable puncture repairs to get you back on the road safely.",
+            Features = new List<string> { "Same day service", "Emergency callout", "Quality guaranteed" },
+            Price = "From 15"
+        },
+        new ServiceModel
+        {
+            Title = "Tyre Health Check",
+            Description = "Comprehensive inspection of tyre condition, pressure, and tread depth.",
+            Features = new List<string> { "Free inspection", "Detailed report", "Safety recommendations" },
+            Price = "FREE"
+        },
+        new ServiceModel
+        {
+            Title = "Commercial Services",
+            Description = "Fleet services for businesses including maintenance contracts and bulk pricing.",
+            Features = new List<string> { "Fleet discounts", "Scheduled maintenance", "24/7 emergency" },
+            Price = "Quote on request"
+        }
+    };
+}

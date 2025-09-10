@@ -1,0 +1,56 @@
+<!-- This is a placeholder SVG for tyre fitting service -->
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F6FF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="groundGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#C0C0C0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#808080;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="400" fill="url(#skyGradient)"/>
+  <rect y="400" width="800" height="200" fill="url(#groundGradient)"/>
+  
+  <!-- Garage building -->
+  <rect x="50" y="200" width="700" height="200" fill="#4A5568" stroke="#2D3748" stroke-width="2"/>
+  <polygon points="50,200 400,100 750,200" fill="#E53E3E"/>
+  
+  <!-- Garage door -->
+  <rect x="300" y="280" width="200" height="120" fill="#2D3748"/>
+  <rect x="310" y="290" width="180" height="100" fill="#4A5568"/>
+  
+  <!-- Service bay -->
+  <rect x="100" y="220" width="150" height="180" fill="#F7FAFC" opacity="0.9"/>
+  
+  <!-- Car on lift -->
+  <ellipse cx="175" cy="350" rx="60" ry="15" fill="#1A202C"/>
+  <rect x="135" y="330" width="80" height="20" fill="#3182CE" rx="10"/>
+  
+  <!-- Tyres -->
+  <circle cx="150" cy="340" r="12" fill="#1A202C"/>
+  <circle cx="150" cy="340" r="8" fill="#4A5568"/>
+  <circle cx="200" cy="340" r="12" fill="#1A202C"/>
+  <circle cx="200" cy="340" r="8" fill="#4A5568"/>
+  
+  <!-- Mechanic figure -->
+  <circle cx="220" cy="320" r="8" fill="#D69E2E"/>
+  <rect x="216" y="328" width="8" height="20" fill="#3182CE"/>
+  <rect x="214" y="348" width="12" height="15" fill="#2D3748"/>
+  
+  <!-- Tools -->
+  <rect x="240" y="340" width="3" height="20" fill="#E53E3E"/>
+  <rect x="240" y="337" width="8" height="3" fill="#E53E3E"/>
+  
+  <!-- Sign -->
+  <rect x="550" y="250" width="120" height="60" fill="#FFFFFF" stroke="#2D3748" stroke-width="2"/>
+  <text x="610" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2D3748">ProTyres</text>
+  <text x="610" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4A5568">Professional</text>
+  <text x="610" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4A5568">Tyre Service</text>
+  
+  <!-- Service text -->
+  <text x="400" y="550" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2D3748">Professional Tyre Fitting Service</text>
+</svg>

@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProTyres - Professional Tyre Services</title>
+    <base href="/" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        border: "hsl(var(--border))",
+                        input: "hsl(var(--input))",
+                        ring: "hsl(var(--ring))",
+                        background: "hsl(var(--background))",
+                        foreground: "hsl(var(--foreground))",
+                        primary: {
+                            DEFAULT: "hsl(var(--primary))",
+                            foreground: "hsl(var(--primary-foreground))",
+                        },
+                        automotive: {
+                            orange: "hsl(var(--automotive-orange))",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(var(--secondary))",
+                            foreground: "hsl(var(--secondary-foreground))",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(var(--muted))",
+                            foreground: "hsl(var(--muted-foreground))",
+                        },
+                        accent: {
+                            DEFAULT: "hsl(var(--accent))",
+                            foreground: "hsl(var(--accent-foreground))",
+                        },
+                        card: {
+                            DEFAULT: "hsl(var(--card))",
+                            foreground: "hsl(var(--card-foreground))",
+                        },
+                    },
+                    backgroundImage: {
+                        'gradient-hero': 'var(--gradient-hero)',
+                        'gradient-accent': 'var(--gradient-accent)',
+                        'gradient-subtle': 'var(--gradient-subtle)',
+                    },
+                    boxShadow: {
+                        'professional': 'var(--shadow-professional)',
+                        'card': 'var(--shadow-card)',
+                        'button': 'var(--shadow-button)',
+                    },
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- App Styles -->
+    <link rel="stylesheet" href="css/app.css" />
+    <link href="ProTyres.Web.styles.css" rel="stylesheet" />
+    
+    <!-- PWA -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="manifest.webmanifest" rel="manifest" />
+    <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+    
+    <!-- Meta -->
+    <meta name="description" content="ProTyres - Professional tyre services, repairs, and replacements. Quality automotive solutions you can trust.">
+    <meta name="theme-color" content="#1e40af">
+</head>
+
+<body class="bg-background text-foreground">
+    <div id="app">
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="text-center">
+                <svg class="loading-progress mx-auto">
+                    <circle r="40%" cx="50%" cy="50%" />
+                    <circle r="40%" cx="50%" cy="50%" />
+                </svg>
+                <div class="loading-progress-text mt-4 text-muted-foreground"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui" class="bg-destructive text-destructive-foreground">
+        An unhandled error has occurred.
+        <a href="." class="reload text-white underline ml-2">Reload</a>
+        <span class="dismiss cursor-pointer"></span>
+    </div>
+    
+    <script src="_framework/blazor.webassembly.js"></script>
+    <script src="js/navigation.js"></script>
+    <script>navigator.serviceWorker.register('service-worker.js');</script>
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+﻿{
+  "name": "protyres.web",
+  "version": "1.0.0",
+  "description": "ProTyres Blazor WebAssembly Application",
+  "scripts": {
+    "build-css": "npx tailwindcss -i ./wwwroot/css/app.css -o ./wwwroot/css/app.min.css --minify",
+    "watch-css": "npx tailwindcss -i ./wwwroot/css/app.css -o ./wwwroot/css/app.min.css --watch",
+    "dev": "npm run watch-css"
+  },
+  "keywords": ["blazor", "webassembly", "tyres", "automotive"],
+  "author": "ProTyres Team",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17",
+    "postcss": "^8.5.6",
+    "autoprefixer": "^10.4.21",
+    "tailwindcss-animate": "^1.0.7"
+  }
+}
